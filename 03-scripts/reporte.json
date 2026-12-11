@@ -1,0 +1,86 @@
+{
+  "generado": "2026-12-11T14:55:51",
+  "restconf_sandbox": {
+    "estado": "ok",
+    "codigo_http": 200,
+    "interfaz": "GigabitEthernet1",
+    "habilitada": true
+  },
+  "dispositivos": [
+    {
+      "fecha_hora": "2026-12-11T14:55:51",
+      "host": "10.10.20.48",
+      "nombre": "C8000v-Sandbox",
+      "sucursal": "Matriz",
+      "estado_ssh": "ok",
+      "estado_interfaces": {
+        "total": 7,
+        "up": 5,
+        "down": 2,
+        "detalle": [
+          {
+            "interfaz": "GigabitEthernet1",
+            "ip": "10.10.20.48",
+            "estado": "up",
+            "protocolo": "up"
+          },
+          {
+            "interfaz": "GigabitEthernet2",
+            "ip": "unassigned",
+            "estado": "administratively down",
+            "protocolo": "down"
+          },
+          {
+            "interfaz": "GigabitEthernet3",
+            "ip": "unassigned",
+            "estado": "administratively down",
+            "protocolo": "down"
+          },
+          {
+            "interfaz": "Loopback0",
+            "ip": "10.0.0.1",
+            "estado": "up",
+            "protocolo": "up"
+          },
+          {
+            "interfaz": "Loopback10",
+            "ip": "unassigned",
+            "estado": "up",
+            "protocolo": "up"
+          },
+          {
+            "interfaz": "Loopback109",
+            "ip": "10.255.255.9",
+            "estado": "up",
+            "protocolo": "up"
+          },
+          {
+            "interfaz": "VirtualPortGroup0",
+            "ip": "192.168.1.1",
+            "estado": "up",
+            "protocolo": "up"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fecha_hora": "2026-12-11T14:55:54",
+      "host": "10.0.2.1",
+      "nombre": "SW1-Celaya",
+      "sucursal": "Celaya",
+      "estado_ssh": "fallo",
+      "estado_interfaces": null,
+      "error": "NetmikoTimeoutException: TCP connection to device failed.\n\nCommon causes of this problem are:\n1. Incorrect hostname or IP address.\n2. Wrong TCP port.\n3. Intermediate firewall blocking access.\n\nDevice settings: cisco_ios 10.0.2.1:22\n\n"
+    },
+    {
+      "fecha_hora": "2026-12-11T14:56:04",
+      "host": "10.0.12.260",
+      "nombre": "SW1-Irapuato",
+      "sucursal": "Irapuato",
+      "estado_ssh": "fallo",
+      "estado_interfaces": null,
+      "error": "ValueError: '10.0.12.260' does not appear to be an IPv4 or IPv6 address"
+    }
+  ]
+}

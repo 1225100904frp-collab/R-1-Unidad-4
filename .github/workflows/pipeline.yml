@@ -1,0 +1,41 @@
+name: Pipeline CI/CD scripts de red
+
+on:                      # disparador: cada commit a main y cada pull request
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:                  # BUILD: revisa sintaxis y estilo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install flake8
+      - run: flake8 03-scripts 06-cicd --max-line-length=100
+
+  test:                  # TEST: pruebas unitarias
+    needs: lint          # solo corre si lint pasó
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: pytest 06-cicd -v
+
+  release:               # RELEASE: publica con versión
+    needs: [lint, test]  # solo si AMBAS pasaron
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release create "v1.0.${{ github.run_number }}" --generate-notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

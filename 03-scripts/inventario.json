@@ -1,0 +1,5 @@
+[
+  {"nombre": "C8000v-Sandbox", "ip": "10.10.20.48",  "tipo": "cisco_ios", "sucursal": "Matriz"},
+  {"nombre": "SW1-Celaya",     "ip": "10.0.2.1",     "tipo": "cisco_ios", "sucursal": "Celaya"},
+  {"nombre": "SW1-Irapuato",   "ip": "10.0.12.260",  "tipo": "cisco_ios", "sucursal": "Irapuato"}
+]
